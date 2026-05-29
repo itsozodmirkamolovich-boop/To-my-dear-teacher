@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dear Teacher</title>
+    <style>
+        /* 1. Umumiy fon */
+       body {
+            /* Ikki rasm */
+            background-image: url('img1.jpg'), url('img2.jpg');
+            
+            /* Chap rasm chapga, o'ng rasm o'ngga */
+            background-position: left center, right center;
+            
+            /* "cover" rasmni deformatsiya qilmaydi (cho'zmaydi), 
+               shunchaki kerakli qismini to'ldiradi */
+            background-size: 50% 100%, 50% 100%;
+            
+            /* Rasmlar takrorlanmasligi kerak */
+            background-repeat: no-repeat, no-repeat;
+            
+            /* Qolgan umumiy sozlamalar */
+            background-attachment: fixed;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0;
+            font-family: 'Times New Roman', serif;
+            padding: 20px;
+        }
+
+        /* 2. To'q ko'k rangdagi karta */
+        .card {
+            width: 450px;
+            background: #0a0e27; 
+            border-radius: 40px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.7);
+            position: relative;
+            padding-bottom: 90px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* 3. Neon animatsiyali header */
+        .header {
+            background: linear-gradient(90deg, #ff007f, #00d2ff, #7f00ff, #ff007f);
+            background-size: 300%;
+            animation: neonFlow 5s linear infinite;
+            color: white;
+            padding: 25px;
+            text-align: center;
+            font-size: 24px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .header:hover {
+            box-shadow: 0 0 20px #39ff14; /* Och yashil neon */
+        }
+
+        @keyframes neonFlow {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 300% 50%; }
+        }
+
+        .body-content { padding: 30px; display: flex; flex-direction: column; align-items: center; }
+
+        .video-box { 
+            width: 100%; 
+            border-radius: 15px; 
+            overflow: hidden; 
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            margin-bottom: 25px;
+        }
+        video { width: 100%; display: block; }
+
+        .text { color: #d1d5db; line-height: 1.6; text-align: justify; font-size: 15px; }
+
+        .footer-wrapper {
+            position: absolute;
+            bottom: 25px;
+            left: 25px;
+            right: 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .signature { 
+            font-size: 15px; color: #ffffff; font-style: italic; 
+            font-family: 'Times New Roman', serif; 
+        }
+
+        /* 4. Neon animatsiyali tugma */
+        .play-btn {
+            background: linear-gradient(90deg, #ff007f, #00d2ff, #7f00ff, #ff007f);
+            background-size: 300%;
+            animation: neonFlow 5s linear infinite;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .play-btn:hover {
+            box-shadow: 0 0 15px #39ff14; /* Och yashil neon */
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <div class="header">To my dearest teacher</div>
+    
+    <div class="body-content">
+        <div class="video-box">
+            <video controls id="mainVideo">
+                <source src="video1.mp4" type="video/mp4">
+            </video>
+        </div>
+
+        <div class="text">
+<p>I wanted to take a moment to express my deepest gratitude for everything you have taught me. You have been much more than just a teacher, your guidance and warmth have made you feel like an elder sister to me, someone I truly trust and look up to.</p>
+
+<p>I wanna say that your smile is so radiant that it truly brightens up the world, and I hope it stays just as beautiful and unchanging through the years. I am truly grateful for every moment we have spent together. It has been such a long time since I felt this genuinely happy, and I want to thank you from the bottom of my heart for giving me such wonderful memories. Your presence has made these moments truly special, and I appreciate them more than words can express. Thank you for being such an inspiring mentor and a wonderful person in my life.</p>
+        </div>
+    </div>
+
+    <div class="footer-wrapper">
+        <div class="signature">
+            With love and respect,<br>
+            Your student and little brother,<br>
+            Ozodchik
+        </div>
+        <button class="play-btn" id="btn" onclick="toggleMusic()">Play Music 🎵</button>
+    </div>
+</div>
+
+<audio id="myMusic" src="music.mp3"></audio>
+
+<script>
+    function toggleMusic() {
+        var music = document.getElementById('myMusic');
+        var btn = document.getElementById('btn');
+        
+        if (music.paused) {
+            music.currentTime = 20; 
+            music.play();
+            btn.innerHTML = "Pause Music ⏸️";
+        } else {
+            music.pause();
+            btn.innerHTML = "Play Music 🎵";
+        }
+    }
+</script>
+
+</body>
+</html>
